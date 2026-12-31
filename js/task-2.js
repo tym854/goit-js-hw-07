@@ -28,6 +28,7 @@ const images = [
 const gallery = document.querySelector(".gallery")
 
 const imgGallery = images.map((image) => 
-`<li> <img src="${image.url}" alt="${image.alt}" width="300"> </li>`).join("");
+`<li> <img src="${image.url}" alt="${image.alt}" width="300"> </li>`)
+.join("");
 
 gallery.innerHTML = imgGallery;

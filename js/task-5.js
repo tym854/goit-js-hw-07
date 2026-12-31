@@ -12,4 +12,4 @@ button.addEventListener("click", () => {
   const randomColor = getRandomHexColor();
   color.textContent = randomColor;
   body.style.backgroundColor = randomColor;
-})
+});

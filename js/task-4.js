@@ -1,22 +1,22 @@
 const form = document.querySelector(".login-form");
 
-form.addEventListener("submit", handler);
+form.addEventListener("submit", handleSubmit);
 
-function handler(event) {
-    event.preventDefault();
-    const form = event.target;
-    const email = form.elements.email.value;
-    const password = form.elements.password.value;
+function handleSubmit(event) {
+  event.preventDefault();
 
-    if (email.trim() === "" || password.trim() === "") {
-        console.log("All form fields must be filled in");
-        return;
-    }
+  const formData = new FormData(event.currentTarget);
+  const hasEmptyField = [...formData.values()].some(value => value.trim() === "");
 
-    let persInfo = {
-        Email: `${email.trim()}`,
-        Password: `${password.trim()}`
-    };
-    console.log(persInfo);
-    form.reset();
+  if (hasEmptyField) {
+    alert("All form fields must be filled in");
+    return;
+  }
+
+  const formValues = Object.fromEntries(
+    [...formData.entries()].map(([name, value]) => [name, value.trim()])
+  );
+
+  console.log(formValues);
+  event.currentTarget.reset();
 }
